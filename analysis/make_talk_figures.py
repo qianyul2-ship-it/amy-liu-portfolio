@@ -72,7 +72,7 @@ def slide1():
               "Which plan is cheaper? It depends on your year.",
               f"Two real 2026 Pittsburgh plans. Plan A: {money(PA.monthly_premium)}/month, {money(PA.deductible_individual)} deductible.  "
               f"Plan B: {money(PB.monthly_premium)}/month, {money(PB.deductible_individual)} deductible.")
-    x0, x1, yt, yb = 190, 1300, 250, 760
+    x0, x1, yt, yb = 190, 1300, 235, 600
     xmax, ymax = 20000, 14000
     X = lambda v: x0 + (x1 - x0) * v / xmax
     Y = lambda v: yb - (yb - yt) * v / ymax
@@ -83,8 +83,29 @@ def slide1():
         b.append(t(x0 - 14, Y(v) + 6, f"${v//1000}k" if v else "$0", 18, SUB, "normal", "end"))
     for v in range(0, xmax + 1, 5000):
         b.append(t(X(v), yb + 32, f"${v//1000}k" if v else "$0", 18, SUB, "normal", "middle"))
-    b.append(t((x0 + x1) / 2, yb + 72, "Medical bills in a year", 20, SUB, "normal", "middle"))
+    b.append(t((x0 + x1) / 2, yb + 222, "Medical bills in a year  \u00b7  each dot = 1 person in their 20s", 20, SUB, "normal", "middle"))
     b.append(t(70, (yt + yb) / 2, "What you pay in a year", 20, SUB, "normal", "middle", rotate=-90))
+    # 100 people in their 20s, placed by their yearly medical bills (weighted percentiles 0.5..99.5)
+    m = pd.read_csv("data/meps_2023_extract.csv")
+    yy = m[m.AGE23X.between(22, 30) & (m.PERWT23F > 0)]
+    o = np.argsort(yy.TOTEXP23.to_numpy())
+    sx, sw = yy.TOTEXP23.to_numpy()[o], yy.PERWT23F.to_numpy()[o]
+    cw = np.cumsum(sw) / sw.sum()
+    people = [float(sx[np.searchsorted(cw, (i + .5) / 100)]) for i in range(100)]
+    pd.DataFrame({"person": range(1, 101), "yearly_medical_bills": people}).to_csv("data/fig1_100_people.csv", index=False)
+    binw = (x1 - x0) / 40
+    cnt, over = {}, 0
+    b.append(ln(X(be), yb, X(be), yb + 190, "#6b7280", 1.5, "6 5"))
+    for v in people:
+        if v > xmax:
+            over += 1
+            continue
+        k = min(int(v // 500), 39)
+        n = cnt[k] = cnt.get(k, 0) + 1
+        cx = x0 + k * binw + 5 + ((n - 1) % 3) * 9
+        cy = yb + 52 + ((n - 1) // 3) * 9
+        b.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="4" fill="{A if v < be else "#9aa3ad"}"/>')
+    b.append(t(x1, yb + 92, f"+{over} people above $20k \u2192", 17, SUB, "normal", "end"))
     c = curve[curve.medical_bills <= xmax]
     for col, colr in [("plan_a_total", A), ("plan_b_total", B)]:
         d = "M" + " L".join(f"{X(m):.1f} {Y(v):.1f}" for m, v in zip(c.medical_bills, c[col]))
