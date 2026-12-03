@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hard to Understand, Harder to Want | Amy Liu</title>
+<meta name="description" content="Selling a complex product takes two steps. A data story about health insurance for people in their 20s.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1f2937; --sub:#4b5563; --note:#8a94a3; --line:#e5e7eb;
+    --blue:#2563a8; --orange:#e07b39; --hi:#c2410c; --warm:#fdecdf;
+    --navy:#0f1b2d; --paper:#fbfaf7;
+    --serif:"Fraunces", Georgia, serif; --sans:"Inter", "Helvetica Neue", Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:19px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--blue)}
+  #progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--hi);z-index:50}
+
+  /* hero */
+  .hero{min-height:100vh;background:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:10vh 7vw;position:relative;overflow:hidden}
+  .hero .kicker{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#f5a879;font-weight:600}
+  .hero h1{font-family:var(--serif);font-size:clamp(44px,7.4vw,104px);line-height:1.02;margin:.35em 0 .3em;max-width:13ch}
+  .hero h1 em{font-style:normal;color:#f5a879}
+  .hero .dek{font-size:clamp(19px,2vw,25px);max-width:40ch;color:#cfd6e2;margin:0}
+  .hero .byline{margin-top:3em;font-size:15px;color:#9aa6b8}
+  .hero .cue{position:absolute;bottom:4vh;left:7vw;font-size:14px;color:#9aa6b8;letter-spacing:.1em;text-transform:uppercase}
+  .hero .cue span{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(6px)}}
+  .dots{position:absolute;right:6vw;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:repeat(10,1fr);gap:12px;opacity:.9}
+  .dots i{width:16px;height:16px;border-radius:50%;background:#2b3a52}
+  .dots i.on{background:var(--hi)}
+  @media (max-width:900px){.dots{display:none}}
+
+  /* text column */
+  .col{max-width:720px;margin:0 auto;padding:0 24px}
+  section{padding:80px 0}
+  p{margin:0 0 1.1em}
+  .lede{font-size:23px;line-height:1.55}
+  h2{font-family:var(--serif);font-size:clamp(32px,4vw,48px);line-height:1.1;margin:0 0 .5em}
+  h3{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--hi);margin:0 0 .8em}
+
+  .steps{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:40px 0 0}
+  .steps div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px}
+  .steps b{display:block;font-family:var(--serif);font-size:44px;color:var(--hi);line-height:1}
+  .steps span{display:block;font-weight:600;font-size:21px;margin-top:10px}
+  @media (max-width:640px){.steps{grid-template-columns:1fr}}
+
+  /* step banners */
+  .banner{background:var(--navy);color:#fff;padding:90px 0}
+  .banner .num{font-family:var(--serif);font-size:120px;line-height:1;color:var(--hi)}
+  .banner h2{color:#fff;font-size:clamp(38px,5vw,64px);margin:.1em 0 .2em}
+  .banner p{color:#cfd6e2;font-size:21px;max-width:38ch}
+
+  /* figures */
+  figure{margin:36px auto 10px;max-width:1180px;padding:0 24px}
+  figure .frame{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 12px 40px -24px rgba(15,27,45,.35)}
+  figure img{width:100%;height:auto;display:block}
+  figure .tableau iframe{width:100%;border:0;display:block}
+  figcaption{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--note);margin-top:12px;padding:0 4px}
+  figcaption a{color:var(--note)}
+  .tbtn{display:inline-block;background:var(--ink);color:#fff !important;text-decoration:none;padding:6px 14px;border-radius:999px;font-weight:600}
+
+  /* big numbers */
+  .stat{display:flex;align-items:baseline;gap:28px;flex-wrap:wrap;margin:40px 0}
+  .stat .from,.stat .to{font-family:var(--serif);font-size:clamp(64px,9vw,112px);line-height:1}
+  .stat .from{color:#9ca3af;text-decoration:line-through;text-decoration-thickness:5px}
+  .stat .to{color:var(--blue)}
+  .stat .arrow{font-size:48px;color:var(--note)}
+  .stat .what{flex-basis:100%;font-size:17px;color:var(--sub)}
+  .big{font-family:var(--serif);font-size:clamp(72px,11vw,140px);line-height:1;color:var(--hi);margin:20px 0 10px}
+
+  /* calculator */
+  .calc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px;margin:40px 0;box-shadow:0 12px 40px -24px rgba(15,27,45,.35)}
+  .calc h4{margin:0 0 4px;font-size:21px}
+  .calc .hint{font-size:15px;color:var(--sub);margin:0 0 22px}
+  .calc input[type=range]{width:100%;accent-color:var(--hi);height:28px}
+  .calc .bills{font-family:var(--serif);font-size:40px;margin:6px 0 18px}
+  .calc .row{display:grid;grid-template-columns:110px 1fr 110px;align-items:center;gap:14px;margin:10px 0;font-weight:600}
+  .calc .track{background:#f1f3f6;border-radius:8px;height:34px;overflow:hidden}
+  .calc .bar{height:100%;border-radius:8px;transition:width .25s ease}
+  .calc .val{text-align:right;font-variant-numeric:tabular-nums}
+  .calc .verdict{margin-top:20px;padding:14px 18px;border-radius:10px;background:var(--paper);font-size:18px}
+  .calc .presets{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 18px}
+  .calc .presets button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+  .calc .presets button:hover{border-color:var(--hi);color:var(--hi)}
+
+  /* pay cards */
+  .pays{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:36px 0}
+  .pays div{border-radius:16px;padding:28px}
+  .pays .plan{background:#eef0f3}
+  .pays .ci{background:var(--warm)}
+  .pays small{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--sub);margin-bottom:10px}
+  .pays .ci small{color:var(--hi)}
+  .pays b{display:block;font-size:24px;line-height:1.3;margin-bottom:10px}
+  .pays p{font-size:17px;color:var(--sub);margin:0}
+  @media (max-width:640px){.pays{grid-template-columns:1fr}}
+
+  /* closing */
+  .closing{background:var(--navy);color:#fff;padding:120px 0;text-align:left}
+  .closing h2{color:#fff;font-size:clamp(38px,5.4vw,70px);max-width:16ch}
+  .closing h2 em{font-style:normal;color:#f5a879}
+  .closing .pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:50px}
+  .closing .pair div{border-top:3px solid var(--hi);padding-top:16px;font-size:21px;color:#cfd6e2}
+  .closing .pair b{color:#fff;display:block;font-size:26px}
+  @media (max-width:640px){.closing .pair{grid-template-columns:1fr}}
+
+  .sources{font-size:15px;color:var(--sub);line-height:1.55}
+  .sources li{margin-bottom:.6em}
+  footer{padding:40px 0 80px;font-size:14px;color:var(--note)}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease, transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero .cue span{animation:none}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="hero">
+  <div class="kicker">Telling Stories with Data · Final Project</div>
+  <h1>Hard to understand. <em>Even harder to want.</em></h1>
+  <p class="dek">Selling a complex product takes two steps. A data story about health insurance for people in their 20s.</p>
+  <div class="byline">Qianyu (Amy) Liu · Carnegie Mellon University · December 2026</div>
+  <div class="dots" id="heroDots" aria-hidden="true"></div>
+  <div class="cue">Scroll <span>↓</span></div>
+</header>
+
+<section>
+  <div class="col reveal">
+    <p class="lede">At Ant Group, I built insurance pages for products people found hard to understand, and even harder to want. Here in the U.S., I found the same problem.</p>
+    <p>Insurance is a promise about a future you can't see. Before anyone buys it, two things have to happen. They have to understand how it works, and they have to believe it's for them.</p>
+    <div class="steps">
+      <div><b>01</b><span>Help people understand</span></div>
+      <div><b>02</b><span>Help them want it</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEP 1 ============ -->
+<div class="banner">
+  <div class="col reveal">
+    <div class="num">01</div>
+    <h2>Help people understand</h2>
+    <p>Most people can't tell which health plan is cheaper for them. A plan table doesn't help.</p>
+  </div>
+</div>
+
+<section>
+  <div class="col reveal">
+    <h3>Two real Pittsburgh plans</h3>
+    <p>Here are two 2026 marketplace plans for a 26-year-old in Allegheny County. <b style="color:var(--blue)">Plan A</b> costs $247 a month with a $6,700 deductible. <b style="color:var(--orange)">Plan B</b> costs $342 a month with a $1,000 deductible.</p>
+    <p>Which is cheaper? <b>It depends on your year.</b> If you barely see a doctor, Plan A wins. If something goes wrong, Plan B does. They cost the same at $2,633 of medical bills.</p>
+  </div>
+  <figure class="reveal" data-tableau="">
+    <div class="frame"><img src="img/chart1_which_plan.svg" alt="Line chart of yearly cost under Plan A and Plan B by medical bills. Plan A is cheaper below $2,633 of bills, which covers 70 of 100 people in their 20s; Plan B is cheaper above it, for 30 of 100."></div>
+    <figcaption><span>Yearly cost = premiums + what you pay toward medical bills. Simplified model.</span><a href="https://github.com/qianyul2-ship-it/amy-liu-portfolio/tree/main/data">Data on GitHub</a></figcaption>
+  </figure>
+
+  <div class="col reveal">
+    <p>For 70 of 100 people in their 20s, Plan A is cheaper. For 30, it's Plan B. A plan table can't tell you which group you're in. <b>Your own number can.</b></p>
+    <div class="calc" id="calc">
+      <h4>Try it: what would each plan cost you?</h4>
+      <p class="hint">Drag to set your medical bills for a year. Half of people in their 20s spend under $762.</p>
+      <div class="presets">
+        <button data-v="0">No care</button><button data-v="762">Typical year ($762)</button><button data-v="3372">1 in 4 spend more ($3,372)</button><button data-v="17523">Bad year ($17,523)</button>
+      </div>
+      <input type="range" id="bills" min="0" max="20000" step="1" value="762" aria-label="Medical bills in a year">
+      <div class="bills" id="billsOut">$762 in medical bills</div>
+      <div class="row"><span style="color:var(--blue)">Plan A</span><div class="track"><div class="bar" id="barA" style="background:var(--blue)"></div></div><span class="val" id="valA"></span></div>
+      <div class="row"><span style="color:var(--orange)">Plan B</span><div class="track"><div class="bar" id="barB" style="background:var(--orange)"></div></div><span class="val" id="valB"></span></div>
+      <div class="verdict" id="verdict"></div>
+    </div>
+  </div>
+
+  <div class="col reveal">
+    <h3>Why showing the number works</h3>
+    <p>In an experiment with a nationally representative panel, people chose between health plans where one was clearly worse. With a standard plan table, half picked the worse plan. With a graph of what each plan could cost them in a year, far fewer did.</p>
+    <div class="stat"><span class="from">50%</span><span class="arrow">→</span><span class="to">24%</span>
+      <span class="what">Share choosing the worse plan: plan table only vs. table plus a graph of yearly costs (Samek &amp; Sydnor, 2020)</span></div>
+  </div>
+</section>
+
+<!-- ============ STEP 2 ============ -->
+<div class="banner">
+  <div class="col reveal">
+    <div class="num">02</div>
+    <h2>Help them want it</h2>
+    <p>Besides their main health plan, people can buy optional add-ons, like critical-illness or hospital cover. Most don't.</p>
+  </div>
+</div>
+
+<section>
+  <div class="col reveal">
+    <h3>First, make the data about them</h3>
+    <p>Pick the cheaper plan, and many people in their 20s are left with a real bill. In a year, <b>34 of 100</b> would owe more than $2,000 out of pocket on Plan A, on top of premiums. And about half of adults under 35 say they couldn't come up with $2,000 within a month.</p>
+  </div>
+  <figure class="reveal" data-tableau="">
+    <div class="frame"><img src="img/chart2_the_gap.svg" alt="Icon array of 100 people; 34 are highlighted as owing more than $2,000 out of pocket in a year under Plan A. About 1 in 2 adults under 35 couldn't raise $2,000 within a month."></div>
+    <figcaption><span>MEPS 2023, ages 22-30 × CMS 2026 Plan A terms; FINRA Foundation NFCS 2024.</span><a href="https://github.com/qianyul2-ship-it/amy-liu-portfolio/tree/main/data">Data on GitHub</a></figcaption>
+  </figure>
+
+  <div class="col reveal" style="margin-top:70px">
+    <h3>Why people skip it</h3>
+    <p>So why don't more people buy optional cover? Look at when the big bills happen. The costliest years are also the rarest. Only <b>1 in 25</b> people in their 20s has a hospital stay in a year, but that year typically costs about <b>$9,800</b> on Plan A.</p>
+    <p>Rare makes it feel like someone else's problem. Most people think: <i>"That won't happen to me."</i></p>
+  </div>
+  <figure class="reveal" data-tableau="">
+    <div class="frame"><img src="img/chart3_rare_costly.svg" alt="Bubble chart. Each bubble is a kind of year: no care (25% of people, $0), some care (42%, $600), 5+ doctor visits (20%, $4,100), ER visit (9%, $3,800), hospital stay (4%, $9,800). Hospital and ER years sit in a rare-but-costly corner."></div>
+    <figcaption><span>Bubble size = number of people. MEPS 2023, ages 22-30, weighted.</span><a href="https://github.com/qianyul2-ship-it/amy-liu-portfolio/tree/main/data">Data on GitHub</a></figcaption>
+  </figure>
+
+  <div class="col reveal" style="margin-top:70px">
+    <h3>Then, show them how it helps</h3>
+    <p>There's a second problem. Most people don't know how optional cover pays.</p>
+    <div class="big">Only 35%</div>
+    <p>of employees offered critical-illness insurance at work knew its payout can be spent on anything. Nearly half thought the money had to go to medical bills.</p>
+    <div class="pays">
+      <div class="plan"><small>Your health plan</small><b>Pays the hospital.</b><p>After you pay your share first. The bill shrinks, but your share is still yours.</p></div>
+      <div class="ci"><small>Critical-illness cover</small><b>Pays <u>you</u> a lump sum.</b><p>A fixed amount when you're diagnosed with a covered illness, no matter the bill. Spend it on your share, rent, or lost pay.</p></div>
+    </div>
+    <p>And when people get that explanation, tied to their own situation, they act. On one benefits platform, employees who used a guide that showed their own risk and costs enrolled in critical-illness cover far more often.</p>
+  </div>
+  <figure class="reveal" data-tableau="">
+    <div class="frame"><img src="img/chart4_explain_it.svg" alt="Bar chart. Critical-illness insurance: 37% enrolled on their own vs 56% with guidance. Accident insurance: 36% vs 55%."></div>
+    <figcaption><span>Real 2026 enrollments (Benefitfocus). People chose whether to use the guide, so this isn't a controlled experiment.</span><a href="https://github.com/qianyul2-ship-it/amy-liu-portfolio/tree/main/data">Data on GitHub</a></figcaption>
+  </figure>
+</section>
+
+<!-- ============ CLOSING ============ -->
+<div class="closing">
+  <div class="col reveal">
+    <h2>Show people their number. <em>Then show them how the product helps.</em></h2>
+    <div class="pair">
+      <div><b>Clarity</b>gets people to the right answer.</div>
+      <div><b>Relevance</b>gets them to act.</div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="col">
+    <h3>Methods &amp; sources</h3>
+    <ul class="sources">
+      <li><b>Plans:</b> CMS 2026 Pennsylvania marketplace public use files, UPMC Advantage Bronze $6,700/$0 and Gold $1,000/$20 (Partner Network), age-26 premiums, Allegheny County (rating area 4).</li>
+      <li><b>Medical spending:</b> AHRQ Medical Expenditure Panel Survey (MEPS) 2023, full-year consolidated file HC-251, adults aged 22-30, survey-weighted. Yearly cost = 12 × premium + deductible and coinsurance up to the out-of-pocket maximum; copays ignored. This is a simplified model, not a quote.</li>
+      <li><b>Emergency savings:</b> FINRA Investor Education Foundation, National Financial Capability Study 2024, weighted.</li>
+      <li><b>Plan choice experiment:</b> Samek, A. &amp; Sydnor, J. (2020). <a href="https://www.nber.org/papers/w28003">Impact of Consequence Information on Insurance Choice</a>. NBER Working Paper 28003.</li>
+      <li><b>Understanding critical-illness cover:</b> LIMRA (2018), <a href="https://www.limra.com/siteassets/research/research-abstracts/2018/dont-look-down-employees-understanding-of-benefits-and-risk/what-do-employees-know-about-critical-illness-insurance---infographic.pdf">What Do Employees Know About Critical Illness Insurance?</a>, survey of 2,000+ employees, December 2017.</li>
+      <li><b>Enrollment with guidance:</b> Benefitfocus (2026), <a href="https://www.benefitfocus.com/resources/blog/integrated-decision-support">Plan Year 2026: Integrated Decision Support</a>, select client groups. Company-reported data.</li>
+    </ul>
+    <p class="sources">All data, cleaned extracts and analysis code: <a href="https://github.com/qianyul2-ship-it/amy-liu-portfolio">github.com/qianyul2-ship-it/amy-liu-portfolio</a></p>
+  </div>
+  <footer class="col">Made by Qianyu (Amy) Liu for 94-870 Telling Stories with Data, Carnegie Mellon University.</footer>
+</section>
+
+<script>
+/* To embed a Tableau Public viz, put its URL in a figure's data-tableau attribute, e.g.
+   data-tableau="https://public.tableau.com/views/WorkbookName/SheetName"
+   The static chart is replaced by the interactive one, with a "View on Tableau Public" button. */
+document.querySelectorAll('figure[data-tableau]').forEach(f => {
+  const url = f.dataset.tableau.trim();
+  if (!url) return;
+  const frame = f.querySelector('.frame');
+  frame.classList.add('tableau');
+  frame.innerHTML = `<iframe src="${url}?:showVizHome=no&:embed=true&:toolbar=no" height="620" loading="lazy" title="Tableau chart"></iframe>`;
+  const cap = f.querySelector('figcaption');
+  cap.insertAdjacentHTML('beforeend', `<a class="tbtn" href="${url}" target="_blank" rel="noopener">View on Tableau Public</a>`);
+});
+
+/* hero dots: 34 of 100 */
+const dots = document.getElementById('heroDots');
+for (let i = 0; i < 100; i++) { const d = document.createElement('i'); if (i >= 66) d.className = 'on'; dots.appendChild(d); }
+
+/* scroll progress + reveal */
+const bar = document.getElementById('progress');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive: true});
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .15});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* calculator: same simplified model as the charts */
+const PLANS = {
+  A: {prem: 246.76, ded: 6700, coins: .40, max: 10600},
+  B: {prem: 342.01, ded: 1000, coins: .30, max: 7500},
+};
+const cost = (p, s) => 12 * p.prem + Math.min(s <= p.ded ? s : p.ded + p.coins * (s - p.ded), p.max);
+const fmt = v => '$' + Math.round(v).toLocaleString('en-US');
+const slider = document.getElementById('bills');
+function update() {
+  const s = +slider.value, a = cost(PLANS.A, s), b = cost(PLANS.B, s), top = 15000;
+  document.getElementById('billsOut').textContent = fmt(s) + ' in medical bills';
+  document.getElementById('barA').style.width = Math.min(a / top * 100, 100) + '%';
+  document.getElementById('barB').style.width = Math.min(b / top * 100, 100) + '%';
+  document.getElementById('valA').textContent = fmt(a);
+  document.getElementById('valB').textContent = fmt(b);
+  const diff = Math.abs(a - b), v = document.getElementById('verdict');
+  v.innerHTML = diff < 1 ? 'The two plans cost the same here.' :
+    (a < b ? `<b style="color:var(--blue)">Plan A</b> saves you ${fmt(diff)} this year.` :
+             `<b style="color:var(--orange)">Plan B</b> saves you ${fmt(diff)} this year.`);
+}
+slider.addEventListener('input', update);
+document.querySelectorAll('.presets button').forEach(b => b.addEventListener('click', () => { slider.value = b.dataset.v; update(); }));
+update();
+</script>
+</body>
+</html>

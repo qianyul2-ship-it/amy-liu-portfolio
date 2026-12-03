@@ -1,0 +1,101 @@
+person,col,row,owes_over_2000
+1,1,1,Owes less
+2,2,1,Owes less
+3,3,1,Owes less
+4,4,1,Owes less
+5,5,1,Owes less
+6,6,1,Owes less
+7,7,1,Owes less
+8,8,1,Owes less
+9,9,1,Owes less
+10,10,1,Owes less
+11,1,2,Owes less
+12,2,2,Owes less
+13,3,2,Owes less
+14,4,2,Owes less
+15,5,2,Owes less
+16,6,2,Owes less
+17,7,2,Owes less
+18,8,2,Owes less
+19,9,2,Owes less
+20,10,2,Owes less
+21,1,3,Owes less
+22,2,3,Owes less
+23,3,3,Owes less
+24,4,3,Owes less
+25,5,3,Owes less
+26,6,3,Owes less
+27,7,3,Owes less
+28,8,3,Owes less
+29,9,3,Owes less
+30,10,3,Owes less
+31,1,4,Owes less
+32,2,4,Owes less
+33,3,4,Owes less
+34,4,4,Owes less
+35,5,4,Owes less
+36,6,4,Owes less
+37,7,4,Owes less
+38,8,4,Owes less
+39,9,4,Owes less
+40,10,4,Owes less
+41,1,5,Owes less
+42,2,5,Owes less
+43,3,5,Owes less
+44,4,5,Owes less
+45,5,5,Owes less
+46,6,5,Owes less
+47,7,5,Owes less
+48,8,5,Owes less
+49,9,5,Owes less
+50,10,5,Owes less
+51,1,6,Owes less
+52,2,6,Owes less
+53,3,6,Owes less
+54,4,6,Owes less
+55,5,6,Owes less
+56,6,6,Owes less
+57,7,6,Owes less
+58,8,6,Owes less
+59,9,6,Owes less
+60,10,6,Owes less
+61,1,7,Owes less
+62,2,7,Owes less
+63,3,7,Owes less
+64,4,7,Owes less
+65,5,7,Owes less
+66,6,7,Owes less
+67,7,7,"Owes more than $2,000"
+68,8,7,"Owes more than $2,000"
+69,9,7,"Owes more than $2,000"
+70,10,7,"Owes more than $2,000"
+71,1,8,"Owes more than $2,000"
+72,2,8,"Owes more than $2,000"
+73,3,8,"Owes more than $2,000"
+74,4,8,"Owes more than $2,000"
+75,5,8,"Owes more than $2,000"
+76,6,8,"Owes more than $2,000"
+77,7,8,"Owes more than $2,000"
+78,8,8,"Owes more than $2,000"
+79,9,8,"Owes more than $2,000"
+80,10,8,"Owes more than $2,000"
+81,1,9,"Owes more than $2,000"
+82,2,9,"Owes more than $2,000"
+83,3,9,"Owes more than $2,000"
+84,4,9,"Owes more than $2,000"
+85,5,9,"Owes more than $2,000"
+86,6,9,"Owes more than $2,000"
+87,7,9,"Owes more than $2,000"
+88,8,9,"Owes more than $2,000"
+89,9,9,"Owes more than $2,000"
+90,10,9,"Owes more than $2,000"
+91,1,10,"Owes more than $2,000"
+92,2,10,"Owes more than $2,000"
+93,3,10,"Owes more than $2,000"
+94,4,10,"Owes more than $2,000"
+95,5,10,"Owes more than $2,000"
+96,6,10,"Owes more than $2,000"
+97,7,10,"Owes more than $2,000"
+98,8,10,"Owes more than $2,000"
+99,9,10,"Owes more than $2,000"
+100,10,10,"Owes more than $2,000"
