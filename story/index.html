@@ -14,20 +14,20 @@
    PICTURE: each chart, large, on white
    COLOUR and TYPE: gray-50 ground, ink #202A36, gray-500 for the first line; Inter
    LAYOUT: centered column, one short headline + one sentence + one big chart per section */
-:root{--bg:#f9fafb;--ink:#202a36;--mute:#6b7280;--soft:#9ca3af;--line:#e5e7eb;--blue:#2563a8;--orange:#e07b39;--red:#c2410c}
+:root{--bg:#f9fafb;--ink:#202a36;--mute:#4b5563;--soft:#6b7280;--line:#e5e7eb;--blue:#1677ff;--orange:#202a36;--pale:#e6f4ff}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Inter,-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
-.label{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 14px}
+.label{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin:0 0 14px}
 .two{margin:0;font-weight:400;letter-spacing:-.04em;line-height:1}
 .two span{display:block}
-.two span:first-child{color:var(--soft)}
+.two span:first-child{color:var(--blue)}
 .two span+span{margin-top:-.08em}
 .btn{display:inline-block;padding:10px 20px;border-radius:999px;font-weight:500;text-decoration:none;transition:background .2s}
-.btn.g{background:#d1d5db;color:#1f2937}.btn.g:hover{background:#9ca3af}
-.btn.d{background:var(--ink);color:#fff}.btn.d:hover{background:#1a2229}
+.btn.g{background:var(--pale);color:var(--blue)}.btn.g:hover{background:#bae0ff}
+.btn.d{background:var(--blue);color:#fff}.btn.d:hover{background:#0958d9}
 .fade{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
 .fade.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fade{opacity:1;transform:none}}
@@ -93,10 +93,10 @@ figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;fo
 .calc h3{font-size:clamp(26px,3vw,34px);font-weight:500;letter-spacing:-.03em;line-height:1.1;margin:0 0 8px}
 .calc .note{color:var(--mute);margin:0 0 18px;font-size:15px}
 .money{font-size:clamp(44px,6vw,64px);font-weight:500;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
-.calc input{width:100%;accent-color:var(--ink);height:40px;margin:10px 0}
+.calc input{width:100%;accent-color:var(--blue);height:40px;margin:10px 0}
 .pre{display:flex;gap:8px;flex-wrap:wrap}
-.pre button{font:inherit;font-size:14px;padding:8px 14px;border-radius:999px;border:0;background:#e5e7eb;color:#1f2937;cursor:pointer;min-height:38px}
-.pre button:hover,.pre button:focus-visible{background:var(--ink);color:#fff}
+.pre button{font:inherit;font-size:14px;padding:8px 14px;border-radius:999px;border:0;background:var(--pale);color:var(--blue);cursor:pointer;min-height:38px}
+.pre button:hover,.pre button:focus-visible{background:var(--blue);color:#fff}
 .row{display:grid;grid-template-columns:64px minmax(0,1fr) 82px;gap:12px;align-items:center;margin:12px 0;font-weight:600}
 .track{height:40px;background:#f3f4f6;border-radius:10px;overflow:hidden}
 .fill{height:100%;border-radius:10px;transition:width .25s}

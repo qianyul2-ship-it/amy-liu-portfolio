@@ -12,9 +12,9 @@ import pandas as pd
 
 OUT = "figures/talk"
 os.makedirs(OUT, exist_ok=True)
-INK, SUB, NOTE = "#1f2937", "#4b5563", "#9ca3af"
-A, B = "#2563a8", "#e07b39"
-GRID, PALE, HI, WARM = "#e5e7eb", "#d1d5db", "#c2410c", "#fdecdf"
+INK, SUB, NOTE = "#202a36", "#4b5563", "#9ca3af"
+A, B = "#1677ff", "#202a36"  # Alipay-style blue + site ink
+GRID, PALE, HI, WARM = "#e5e7eb", "#d1d5db", "#1677ff", "#e6f4ff"
 FONT = 'font-family="Helvetica Neue, Helvetica, Arial, sans-serif"'
 W, H = 1600, 900  # 16:9 slides
 
@@ -76,8 +76,8 @@ def slide1():
     xmax, ymax = 20000, 14000
     X = lambda v: x0 + (x1 - x0) * v / xmax
     Y = lambda v: yb - (yb - yt) * v / ymax
-    b.append(r(x0, yt, X(be) - x0, yb - yt, "#eaf1fa"))
-    b.append(r(X(be), yt, x1 - X(be), yb - yt, "#fdf1e7"))
+    b.append(r(x0, yt, X(be) - x0, yb - yt, "#eef5ff"))
+    b.append(r(X(be), yt, x1 - X(be), yb - yt, "#f3f4f6"))
     for v in range(0, ymax + 1, 4000):
         b.append(ln(x0, Y(v), x1, Y(v), "#d9dee5" if v else "#9ca3af", 1))
         b.append(t(x0 - 14, Y(v) + 6, f"${v//1000}k" if v else "$0", 18, SUB, "normal", "end"))
@@ -258,7 +258,7 @@ def slide3b():
     b = frame("STEP 2  WHY PEOPLE SKIP OPTIONAL INSURANCE",
               "The costly years are rare, so it feels like \u201cnot me\u201d",
               "People aged 22-30: how common each kind of year is, and what Plan A leaves them to pay")
-    x0, x1, yt, yb = 200, 1060, 240, 740
+    x0, x1, yt, yb = 200, 1480, 240, 740
     xmax, ymin, ymax = 50, -1200, 11000
     X = lambda v: x0 + (x1 - x0) * v / xmax
     Y = lambda v: yb - (yb - yt) * (v - ymin) / (ymax - ymin)
@@ -279,7 +279,7 @@ def slide3b():
     for name, row in g.iterrows():
         col, anchor, side = style[name]
         cx, cy = X(row.share_pct), Y(row.median_oop_plan_a)
-        rad = 5.5 * np.sqrt(row.share_pct)  # area proportional to share of people
+        rad = 7 * np.sqrt(row.share_pct)  # area proportional to share of people
         b.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{rad:.1f}" fill="{col}" fill-opacity="0.85"/>')
         lx = cx + side * (rad + 12)
         dy = -4
@@ -288,16 +288,6 @@ def slide3b():
         b.append(t(lx, cy + dy, name, 20, INK, "bold", anchor))
         b.append(t(lx, cy + dy + 24, f"{row.share_pct:.0f}% of people, {money(round(row.median_oop_plan_a, -2))}", 17, SUB, "normal", anchor))
     b.append(t(x0, yb + 98, "Bubble size = number of people", 15, NOTE))
-    # right panel
-    hs = g.loc["Hospital stay"]
-    rx = 1150
-    b.append(t(rx, 290, "1 in 25", 64, HI, "bold"))
-    b.append(t(rx, 328, "people in their 20s has a hospital stay", 19, INK))
-    b.append(t(rx, 354, f"and typically owes {money(round(hs.median_oop_plan_a, -2))} on Plan A", 19, INK))
-    b.append(r(rx, 400, 370, 170, WARM, 14))
-    b.append(t(rx + 22, 446, "So most people think:", 19, SUB))
-    b.append(t(rx + 22, 486, "\u201cThat won't happen to me.\u201d", 22, INK, "bold"))
-    b.append(t(rx + 22, 530, "and skip optional cover.", 19, SUB))
     b.append(t(80, H - 24, "Source: MEPS 2023, ages 22-30, weighted, x CMS 2026 Plan A terms (simplified cost model).", 15, NOTE))
     save("slide3_rare_costly.svg", b)
 
