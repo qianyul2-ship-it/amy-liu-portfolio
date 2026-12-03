@@ -369,6 +369,42 @@ def slide4():
     save("slide4_explain_it.svg", b)
 
 
-for f in (slide1, slide2, slide3, slide3b, slide3c, slide4):
+# ------------------------------------------------------------ Slide 1 (simpler): four kinds of year
+def slide1b():
+    def total(q, x):
+        return 12 * q.monthly_premium + min(x if x <= q.deductible_individual else
+               q.deductible_individual + q.coinsurance_pct / 100 * (x - q.deductible_individual), q.oop_max_individual)
+    rows = [("No care", "$0 in bills (1 in 4 people)", 0),
+            ("A typical year", f"{money(S('spend_p50'))} in bills (half spend less)", S("spend_p50")),
+            ("A busier year", f"{money(S('spend_p75'))} in bills (top 1 in 4)", S("spend_p75")),
+            ("A bad year", f"{money(S('spend_p95'))} in bills (top 1 in 20)", S("spend_p95"))]
+    b = frame("STEP 1  HELP THEM UNDERSTAND", "Which plan is cheaper? It depends on your year.",
+              "What you pay in a year (premiums + your share of the bills), for people in their 20s")
+    bx, bw, vmax = 520, 680, 14000
+    for i, (name, sub, x) in enumerate(rows):
+        y = 235 + i * 118
+        a, c = total(PA, x), total(PB, x)
+        b.append(t(80, y + 30, name, 26, INK, "bold"))
+        b.append(t(80, y + 60, sub, 18, SUB))
+        for j, (v, col, lab) in enumerate([(a, A, "Plan A"), (c, B, "Plan B")]):
+            yy = y + j * 44
+            b.append(t(bx - 14, yy + 28, lab, 18, col, "bold", "end"))
+            b.append(r(bx, yy + 4, bw * v / vmax, 34, col, 5))
+            b.append(t(bx + bw * v / vmax + 12, yy + 29, money(round(v)), 20, col, "bold"))
+        win, d = ("Plan A", a) if a < c else ("Plan B", c)
+        b.append(t(1520, y + 52, f"{win} saves {money(round(abs(a - c)))}", 22, A if a < c else B, "bold", "end"))
+        b.append(ln(80, y + 106, 1520, y + 106, GRID, 1))
+    left = S("share_a_cheaper_pct")
+    y = 725
+    b.append(t(80, y + 5, "Across all people in their 20s", 20, SUB))
+    w1 = 1440 * left / 100
+    b.append(r(80, y + 20, w1, 56, A, 8)); b.append(r(80 + w1 + 4, y + 20, 1440 - w1 - 4, 56, B, 8))
+    b.append(t(100, y + 57, f"{round(left)} of 100 pay less with Plan A", 22, "white", "bold"))
+    b.append(t(1500, y + 57, f"{100 - round(left)} of 100 with Plan B", 22, "white", "bold", "end"))
+    b.append(t(80, H - 22, f"Plan A: {money(PA.monthly_premium)}/month, {money(PA.deductible_individual)} deductible. Plan B: {money(PB.monthly_premium)}/month, {money(PB.deductible_individual)} deductible. Sources: CMS 2026 PA plan files (age 26, Allegheny County); MEPS 2023, ages 22-30, weighted. Simplified cost model.", 14, NOTE))
+    save("slide1_four_years.svg", b)
+
+
+for f in (slide1b, slide1, slide2, slide3, slide3b, slide3c, slide4):
     f()
 print("ok")
