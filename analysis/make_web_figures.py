@@ -5,7 +5,7 @@ import re
 
 W = 1600
 CROPS = {  # slide file -> (web file, top y of the crop)
-    "slide1_four_years.svg": ("chart1_which_plan.svg", 205),
+    "slide1_understand.svg": ("chart1_which_plan.svg", 215),
     "slide2_want.svg": ("chart2_the_gap.svg", 225),
     "slide3_rare_costly.svg": ("chart3_rare_costly.svg", 200),
     "slide4_explain_it.svg": ("chart4_explain_it.svg", 295),
