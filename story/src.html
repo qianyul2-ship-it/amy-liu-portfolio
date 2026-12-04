@@ -145,7 +145,7 @@ figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;fo
       <h2 class="two"><span>Why do most people skip it?</span><span>The costly years feel rare.</span></h2>
       <p>Only <b>1 in 25</b> has a hospital stay in a year, but that year costs about <b>$9,800</b>. So most think: "That won't happen to me."</p>
     </div>
-    <figure class="fade" data-tableau="">
+    <figure class="fade" data-tableau="https://public.tableau.com/views/HardtoWant-InsuranceCharts/Thecostlyyearsareraresoitfeelslikenotme">
       <div class="chart"><img src="img/chart3_rare_costly.svg" alt="Bubble chart of kinds of year for people aged 22-30: no care (25%, $0), some care (42%, $600), 5+ doctor visits (20%, $4,100), ER visit (9%, $3,800), hospital stay (4%, $9,800)."></div>
       <figcaption><span>Bubble size = number of people.</span><a href="https://github.com/qianyul2-ship-it/amy-liu-portfolio/tree/main/data">Data</a></figcaption>
     </figure>
@@ -155,7 +155,7 @@ figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;fo
       <h2 class="two"><span>Only 35% know how it pays.</span><span>Explain it, and they enroll.</span></h2>
       <p>Critical-illness cover pays <b>you</b> a cash lump sum to spend on anything. With a guide that showed their own risk, enrollment rose from <b>37% to 56%</b>.</p>
     </div>
-    <figure class="fade" data-tableau="">
+    <figure class="fade" data-tableau="https://public.tableau.com/views/HardtoWant-InsuranceCharts/Explainitandmorepeopleactuallybuyit">
       <div class="chart"><img src="img/chart4_explain_it.svg" alt="Bar chart: critical-illness insurance 37% enrolled on their own vs 56% with guidance; accident insurance 36% vs 55%."></div>
       <figcaption><span>Real 2026 enrollments. People chose whether to use the guide; not a controlled experiment.</span><a href="https://github.com/qianyul2-ship-it/amy-liu-portfolio/tree/main/data">Data</a></figcaption>
     </figure>
@@ -203,12 +203,17 @@ footer{font-size:13px;color:var(--soft);padding:0 0 48px}
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .1});
   document.querySelectorAll('.fade').forEach(el => io.observe(el));
 
-  /* Tableau slots: put a Tableau Public URL in a figure's data-tableau attribute */
+  /* Tableau links: a figure with a Tableau Public URL in data-tableau gets a "View on Tableau Public" button.
+     The static chart stays, so the page looks the same everywhere and the interactive version is one click away. */
   document.querySelectorAll('figure[data-tableau]').forEach(f => {
     const url = f.dataset.tableau.trim();
     if (!url) return;
-    f.querySelector('.chart').innerHTML = `<iframe src="${url}?:showVizHome=no&:embed=true&:toolbar=no" height="640" loading="lazy" title="Tableau chart"></iframe>`;
-    f.querySelector('figcaption').insertAdjacentHTML('beforeend', `<a class="tbtn" href="${url}" target="_blank" rel="noopener">View on Tableau Public</a>`);
+    const data = f.querySelector('figcaption a');
+    const wrap = document.createElement('span');
+    wrap.style.cssText = 'display:inline-flex;gap:14px;align-items:center';
+    data.replaceWith(wrap);
+    wrap.append(data);
+    wrap.insertAdjacentHTML('beforeend', `<a class="tbtn" href="${url}" target="_blank" rel="noopener">View on Tableau Public ↗</a>`);
   });
 
   /* calculator: same simplified model as the charts */
