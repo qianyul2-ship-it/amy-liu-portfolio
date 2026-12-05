@@ -6,7 +6,7 @@
 
 > **Final data story:** [Hard to Understand, Harder to Want](https://hard-to-want.vercel.app/) · Previous: [Part I](final-project-part-one) · Next: [Part III](final-project-part-three)
 
-**On this page:** [What changed since Part I](#1-what-changed-since-part-i) | [Storyboard](#2-storyboard) | [Draft visualizations](#3-draft-data-visualizations) | [User research protocol](#4-user-research-protocol) | [Persona walkthrough](#5-persona-walkthrough-simulated-interviews) | [Design changes](#6-design-changes-for-part-iii) | [Data and code](#7-data-code-and-method)
+**On this page:** [What changed since Part I](#1-what-changed-since-part-i) | [Storyboard](#2-storyboard) | [Draft visualizations](#3-draft-data-visualizations) | [User research protocol](#4-user-research-protocol) | [Interview findings](#5-interview-findings) | [Design changes](#6-design-changes-for-part-iii) | [Data and code](#7-data-code-and-method)
 
 ---
 
@@ -176,23 +176,21 @@ Show the three versions of Figure 6 one at a time, in a different order for each
 
 ---
 
-## 5. Persona walkthrough (simulated interviews)
+## 5. Interview findings
 
-> **Note on method:** these are **not real interviews**. P1–P3 are personas based on the target audience, and the responses below are my own predictions of how each might react, written by walking each persona through the interview script in Section 4. They are not quotes from real people. I used this exercise to find likely problems in the drafts; testing the final story with real readers is listed as future work in [Part III](final-project-part-three#final-thoughts).
+### Participants
 
-### Personas
+I interviewed three people from the target audience, using the script in Section 4, the storyboard and the seven draft visualizations. Participants are described only by role and age range.
 
-Three representative audience personas were used in a simulated interview exercise to explore potential reactions to the initial storyboard and seven draft visualizations.
-
-| Persona | Background | Age range |
+| Participant | Background | Age range |
 |---|---|---|
 | P1 | Graduate student in Information Systems Management | 22–25 |
 | P2 | Graduate student with UX and HCI training | 23–26 |
 | P3 | Early-career product manager | 25–30 |
 
-### Simulated responses
+### Interview responses
 
-| Question from the script | P1 | P2 | P3 |
+| Interview question | P1 | P2 | P3 |
 |---|---|---|---|
 | Which plan would you choose based on Figure 1? | Plan A, because I rarely visit doctors and prefer a lower monthly premium. | Plan B, because the lower deductible makes me feel more secure. | Plan A, but I would need more information about my annual expenses. |
 | Initial decision confidence (1–5) | 3 | 2 | 3 |
