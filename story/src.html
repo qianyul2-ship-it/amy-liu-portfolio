@@ -207,14 +207,14 @@ footer{font-size:13px;color:var(--soft);padding:0 0 48px}
   document.querySelectorAll('.fade').forEach(el => io.observe(el));
 
   /* Tableau: a figure with a Tableau Public URL in data-tableau gets a Chart / Interactive switch.
-     The static chart shows first (fast, works on phones); "Interactive" swaps in the embedded Tableau view. */
+     The embedded Tableau view shows first; "Static chart" swaps back to the annotated SVG. */
   document.querySelectorAll('figure[data-tableau]').forEach(f => {
     const url = f.dataset.tableau.trim();
     if (!url) return;
     const box = f.querySelector('.chart'), stat = box.firstElementChild;
     const sw = document.createElement('div');
     sw.className = 'sw';
-    sw.innerHTML = '<button class="on" data-m="s">Chart</button><button data-m="t">Interactive (Tableau)</button>';
+    sw.innerHTML = '<button data-m="t">Interactive (Tableau)</button><button data-m="s">Static chart</button>';
     f.insertBefore(sw, box);
     let frame;
     sw.addEventListener('click', e => {
@@ -231,6 +231,7 @@ footer{font-size:13px;color:var(--soft);padding:0 0 48px}
       stat.style.display = t ? 'none' : '';
       if (frame) frame.style.display = t ? '' : 'none';
     });
+    sw.querySelector('[data-m=t]').click();   /* Tableau first */
     const data = f.querySelector('figcaption a');
     const links = document.createElement('span');
     data.replaceWith(links);
