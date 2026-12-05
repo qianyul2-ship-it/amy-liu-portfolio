@@ -6,7 +6,7 @@
 
 > **Final data story:** [Hard to Understand, Harder to Want](https://hard-to-want.vercel.app/) · Previous: [Part I](final-project-part-one) · Next: [Part III](final-project-part-three)
 
-**On this page:** [What changed since Part I](#1-what-changed-since-part-i) | [Storyboard](#2-storyboard) | [Draft visualizations](#3-draft-data-visualizations) | [User research protocol](#4-user-research-protocol) | [Research insights](#5-research-questions-and-design-insights) | [Design changes](#6-design-changes-for-part-iii) | [Data and code](#7-data-code-and-method)
+**On this page:** [What changed since Part I](#1-what-changed-since-part-i) | [Storyboard](#2-storyboard) | [Draft visualizations](#3-draft-data-visualizations) | [User research protocol](#4-user-research-protocol) | [Persona walkthrough](#5-persona-walkthrough-simulated-interviews) | [Design changes](#6-design-changes-for-part-iii) | [Data and code](#7-data-code-and-method)
 
 ---
 
@@ -176,34 +176,71 @@ Show the three versions of Figure 6 one at a time, in a different order for each
 
 ---
 
-## 5. Research questions and design insights
+## 5. Persona walkthrough (simulated interviews)
 
-The user research focuses on how product managers, designers, and analysts interpret the initial storyboard and draft visualizations, particularly whether the story communicates the difference between helping users understand a product and motivating them to take action.
+> **Note on method:** these are **not real interviews**. P1–P3 are personas based on the target audience, and the responses below are my own predictions of how each might react, written by walking each persona through the interview script in Section 4. They are not quotes from real people. I used this exercise to find likely problems in the drafts; testing the final story with real readers is listed as future work in [Part III](final-project-part-three#final-thoughts).
 
-### Key areas of investigation
+### Personas
 
-| Research area | Potential usability issue | Design implication |
+Three representative audience personas were used in a simulated interview exercise to explore potential reactions to the initial storyboard and seven draft visualizations.
+
+| Persona | Background | Age range |
 |---|---|---|
-| Initial plan comparison | Users may focus primarily on monthly premiums or deductibles without considering total annual costs. | Make the financial trade-off personally relevant. |
-| Annual cost curves | The break-even point may be understandable mathematically but difficult to apply to one's own situation. | Allow readers to explore different medical spending scenarios interactively. |
-| Original comparison table | Readers may recognize that the table contains sufficient information while overlooking the cognitive effort required to make a decision. | Let readers experience the decision-making difficulty before presenting the solution. |
-| Research evidence | Academic statistics may interrupt the narrative when presented without sufficient context. | Integrate research findings into the story at relevant moments. |
-| Financial vulnerability | Combining frequent healthcare usage and limited emergency savings in one visualization may obscure their different implications. | Present financial vulnerability as a separate narrative sequence. |
-| Numbers versus words | Explanatory sentences may increase personal relevance, but overly persuasive language could undermine trust. | Use neutral language and connect numbers to concrete financial consequences. |
-| Motivation | Understanding insurance costs may still leave readers questioning why additional coverage matters. | Introduce a realistic example of financial risk and explain how supplemental insurance works. |
-| Overall narrative | Seven separate visualizations may feel like a collection of research findings rather than a continuous story. | Develop a unified, interactive storytelling experience. |
+| P1 | Graduate student in Information Systems Management | 22–25 |
+| P2 | Graduate student with UX and HCI training | 23–26 |
+| P3 | Early-career product manager | 25–30 |
 
-### Major design insights
+### Simulated responses
 
-**1. Personal relevance requires interaction.** The original cost curve shows which plan is more economical at different levels of medical spending, but readers still need to work out where they might fall on that curve. An interactive calculator reduces this burden by translating different spending scenarios into annual costs.
+| Question from the script | P1 | P2 | P3 |
+|---|---|---|---|
+| Which plan would you choose based on Figure 1? | Plan A, because I rarely visit doctors and prefer a lower monthly premium. | Plan B, because the lower deductible makes me feel more secure. | Plan A, but I would need more information about my annual expenses. |
+| Initial decision confidence (1–5) | 3 | 2 | 3 |
+| Does Figure 2 change your decision? | I would still choose Plan A, but now I understand when Plan B becomes cheaper. | Possibly. I did not realize that paying a higher premium could cost me more overall. | The chart helps, but I want to enter my own estimated medical spending. |
+| Is the original comparison table sufficient? | No. I would have to calculate everything myself. | No. It assumes that users understand insurance terminology. | It provides the necessary information but requires too much effort from users. |
+| What is confusing about Figure 4? | There are too many numbers in one chart. | The two groups represent different problems and should be separated. | The emergency savings comparison is interesting, but I want more context about actual financial risk. |
+| Which version in Figure 6 helps you decide? | Version 2 | Version 3 | Version 2 |
+| Which version makes you want to act? | Version 3 | Version 3 | Version 3 |
+| Which version would you ship? | Version 3 with an interactive calculator. | Version 3 with shorter explanations and clearer visual hierarchy. | Version 3 with transparent assumptions and neutral language. |
+| Is the individual-market example relevant? | Yes, although my university insurance works differently. | Yes. The same design principles apply to other complex products. | Yes. The problem is also common in financial products and subscription services. |
+| What would you add? | A calculator that lets me explore different scenarios. | A clearer transition between understanding the product and wanting it. | A concrete example of how insurance protects someone financially. |
+| Overall clarity (1–5) | 4 | 3 | 4 |
 
-**2. Understanding and motivation are separate design challenges.** The original storyboard combined insurance comparison, financial vulnerability, and persuasive communication in a single narrative. Separating comprehension from motivation creates a clearer progression and lets each visualization serve a more specific purpose.
+### Key Findings
 
-**3. Financial risk needs a concrete context.** Statistics about healthcare spending become more meaningful when connected to emergency savings, a possible hospital stay, and the financial consequences of unexpected illness. These examples show why coverage matters beyond the monthly premium.
+**Finding 1: Readers need help identifying which scenario applies to them.**
 
-**4. The reader should experience the problem directly.** For an audience of product managers and designers, experiencing the difficulty of choosing a plan makes the design argument more compelling than reading research about poor decisions.
+The cost curves in Figure 2 explain the financial trade-off between the two plans, but applying the information to an individual situation remains difficult. The $2,633 break-even point is useful, although readers may struggle to estimate their own annual medical spending.
 
-**5. Persuasion should preserve user autonomy.** The story should communicate the potential value of insurance while letting readers form their own conclusions. Clear explanations, transparent assumptions, and conditional language help keep it credible.
+This suggests that the visualization should support exploration through an interactive calculator and predefined spending scenarios.
+
+**Finding 2: Understanding and motivation are two distinct challenges.**
+
+Version 2 is useful for comparing financial outcomes, while Version 3 provides additional context that makes the information feel more personally relevant.
+
+However, adding explanatory sentences to a comparison page may have limited impact if readers have not yet recognized why the product matters to them.
+
+This suggests a stronger narrative structure organized around two separate challenges: helping people understand a product and helping them recognize its value.
+
+**Finding 3: Financial vulnerability needs more concrete examples.**
+
+Figure 4 introduces two important problems: the financial consequences of choosing an unsuitable plan and the difficulty of covering unexpected medical expenses.
+
+Presenting these problems together creates a relatively high information load. Younger readers may also find it difficult to relate to healthcare risks without a concrete scenario.
+
+Separating healthcare expenses from emergency savings and introducing an unexpected hospitalization scenario can make the financial consequences easier to understand.
+
+**Finding 4: Risk awareness alone is insufficient to communicate product value.**
+
+Understanding the potential financial consequences of an illness does not necessarily explain how additional insurance coverage could help.
+
+Introducing critical illness insurance as a concrete example, including its lump-sum payment mechanism, creates a clearer connection between financial vulnerability and the value of insurance.
+
+**Finding 5: The story needs a more continuous and engaging reading experience.**
+
+The original seven visualizations communicate several useful research findings, but the transitions between them could be stronger. The academic evidence should support the narrative at relevant moments rather than interrupt the reader's experience.
+
+An interactive website provides greater flexibility to combine visualizations, personal exploration, research evidence, and progressive storytelling.
 
 ---
 
