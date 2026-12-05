@@ -25,9 +25,11 @@ I'll add and update my class assignments here throughout the semester.
 [Critique by Design](critique-by-design.md)
 
 ### Final Project
+**Final data story: [Hard to Understand, Harder to Want](https://hard-to-want.vercel.app/)**
+
 - [Part I](final-project-part-one.md)
 - [Part II](final-project-part-two.md)
-- [Part III](final-project-part-three)
+- [Part III](final-project-part-three.md)
 
 ## AI Acknowledgements
 

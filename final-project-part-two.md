@@ -4,7 +4,9 @@
 
 **Storyboard, draft data visualizations and user research**
 
-**On this page:** [What changed since Part I](#1-what-changed-since-part-i) | [Storyboard](#2-storyboard) | [Draft visualizations](#3-draft-data-visualizations) | [User research protocol](#4-user-research-protocol) | [Interview findings](#5-interview-findings) | [Planned changes](#6-planned-changes-for-part-iii) | [Data and code](#7-data-code-and-method)
+> **Final data story:** [Hard to Understand, Harder to Want](https://hard-to-want.vercel.app/) · Previous: [Part I](final-project-part-one) · Next: [Part III](final-project-part-three)
+
+**On this page:** [What changed since Part I](#1-what-changed-since-part-i) | [Storyboard](#2-storyboard) | [Draft visualizations](#3-draft-data-visualizations) | [User research protocol](#4-user-research-protocol) | [Research insights](#5-research-questions-and-design-insights) | [Design changes](#6-design-changes-for-part-iii) | [Data and code](#7-data-code-and-method)
 
 ---
 
@@ -46,7 +48,7 @@
 | 7. Three versions | Figure 6: terms, numbers, numbers + words | Does a plain sentence about what the number means make people want to act? |
 | 8. Call to action | Figure 7: four questions for product teams | Relevance, uncertainty, decision impact, motivation; then A/B test. |
 
-**Medium:** the final story is planned as a scrolling story in Shorthand with interactive Tableau Public charts (to be confirmed with the instructor; Part I proposed a GitHub page with Tableau). These drafts were built in Python from the data in this repository so that every number is reproducible.
+**Medium:** at this stage the final story was planned as a scrolling story in Shorthand with interactive Tableau Public charts (Part I proposed a GitHub page with Tableau). The final version became a custom website with embedded Tableau Public views; see [Part III](final-project-part-three). These drafts were built in Python from the data in this repository so that every number is reproducible.
 
 ---
 
@@ -174,35 +176,60 @@ Show the three versions of Figure 6 one at a time, in a different order for each
 
 ---
 
-## 5. Interview findings
+## 5. Research questions and design insights
 
-*Interviews are being scheduled. This section will be filled in with what participants actually said and did; nothing here is invented.*
+The user research focuses on how product managers, designers, and analysts interpret the initial storyboard and draft visualizations, particularly whether the story communicates the difference between helping users understand a product and motivating them to take action.
 
-| Question | Interview 1 (role, age range) | Interview 2 | Interview 3 |
-| --- | --- | --- | --- |
-| Plan choice and confidence: Figure 1 → Figure 2 | | | |
-| Is the table "still fine" after Figure 2? | | | |
-| Charts that confused them | | | |
-| Version that helps them decide | | | |
-| Version that makes them want to act | | | |
-| Sentence they'd keep / cut in version 3 | | | |
-| Version they'd ship | | | |
-| Did the individual-market example matter? | | | |
-| Most useful of the four questions | | | |
-| Their one-sentence summary | | | |
-| Clarity rating (1–5) | | | |
+### Key areas of investigation
 
-**Consistent feedback:** *(to be added)*
+| Research area | Potential usability issue | Design implication |
+|---|---|---|
+| Initial plan comparison | Users may focus primarily on monthly premiums or deductibles without considering total annual costs. | Make the financial trade-off personally relevant. |
+| Annual cost curves | The break-even point may be understandable mathematically but difficult to apply to one's own situation. | Allow readers to explore different medical spending scenarios interactively. |
+| Original comparison table | Readers may recognize that the table contains sufficient information while overlooking the cognitive effort required to make a decision. | Let readers experience the decision-making difficulty before presenting the solution. |
+| Research evidence | Academic statistics may interrupt the narrative when presented without sufficient context. | Integrate research findings into the story at relevant moments. |
+| Financial vulnerability | Combining frequent healthcare usage and limited emergency savings in one visualization may obscure their different implications. | Present financial vulnerability as a separate narrative sequence. |
+| Numbers versus words | Explanatory sentences may increase personal relevance, but overly persuasive language could undermine trust. | Use neutral language and connect numbers to concrete financial consequences. |
+| Motivation | Understanding insurance costs may still leave readers questioning why additional coverage matters. | Introduce a realistic example of financial risk and explain how supplemental insurance works. |
+| Overall narrative | Seven separate visualizations may feel like a collection of research findings rather than a continuous story. | Develop a unified, interactive storytelling experience. |
 
-**Conflicting feedback:** *(to be added)*
+### Major design insights
 
-**Key quotes:** *(to be added)*
+**1. Personal relevance requires interaction.** The original cost curve shows which plan is more economical at different levels of medical spending, but readers still need to work out where they might fall on that curve. An interactive calculator reduces this burden by translating different spending scenarios into annual costs.
+
+**2. Understanding and motivation are separate design challenges.** The original storyboard combined insurance comparison, financial vulnerability, and persuasive communication in a single narrative. Separating comprehension from motivation creates a clearer progression and lets each visualization serve a more specific purpose.
+
+**3. Financial risk needs a concrete context.** Statistics about healthcare spending become more meaningful when connected to emergency savings, a possible hospital stay, and the financial consequences of unexpected illness. These examples show why coverage matters beyond the monthly premium.
+
+**4. The reader should experience the problem directly.** For an audience of product managers and designers, experiencing the difficulty of choosing a plan makes the design argument more compelling than reading research about poor decisions.
+
+**5. Persuasion should preserve user autonomy.** The story should communicate the potential value of insurance while letting readers form their own conclusions. Clear explanations, transparent assumptions, and conditional language help keep it credible.
 
 ---
 
-## 6. Planned changes for Part III
+## 6. Design changes for Part III
 
-*To be completed from the interview findings.* Each change will be listed with the finding that prompted it.
+Based on these design considerations, I turned the seven-figure storyboard into an interactive web-based data story, *Hard to Understand, Harder to Want* ([hard-to-want.vercel.app](https://hard-to-want.vercel.app/)). The final story is organized around two complementary challenges:
+
+- **Step 1: Help people understand.** Reduce the effort required to evaluate complex insurance options.
+- **Step 2: Help them want it.** Communicate the personal relevance and financial value of optional coverage.
+
+| Original design in Part II | Revised design in Part III | Rationale |
+|---|---|---|
+| Static plan comparison table (Figure 1) | The plan choice is the opening question: "Which plan is cheaper? It depends on your year." | Put the reader in the user's position from the first chart. |
+| Static annual cost curves (Figure 2) | Cost curves with a 100-person dot strip, plus an interactive yearly-cost calculator | Let readers see where people fall and try their own spending. |
+| Separate academic research charts (Figures 3 and 5) | Research results placed next to the chart they support (e.g., 50% → 24% after the calculator) | Keep the story moving while still showing the evidence. |
+| Combined chart of frequent users and emergency savings (Figure 4) | A 100-person chart of who owes over $2,000, shown with the savings statistic as a separate panel | Give each financial idea its own space. |
+| Three side-by-side page versions (Figure 6) | Two steps: understand first, then want | Reduce information overload. |
+| General sentences about financial risk | A concrete scenario: 1 in 25 has a hospital stay in a year, and that year costs about $9,800 | Make the risk easy to picture. |
+| Abstract discussion of insurance value | How critical-illness cover pays (a cash lump sum), and enrollment before and after a decision-support guide | Connect the risk to a real product and real behavior. |
+| Static scrolling storyboard | A custom website with embedded Tableau Public views | A single, continuous reading experience. |
+
+### Final design direction
+
+The project evolved from a series of charts about comparing insurance plans into a story about how product design shapes understanding, motivation, and decisions. The central argument is that good product communication needs both clarity and personal relevance: numbers help users evaluate their options, and context helps them see why those options matter.
+
+The full write-up of what changed and why is in [Final Project Part III](final-project-part-three).
 
 ---
 
@@ -215,4 +242,4 @@ Show the three versions of Figure 6 one at a time, in a different order for each
 
 **AI acknowledgement:** I used ChatGPT and Claude to help scope the project, verify data sources, write analysis code, draft the charts and storyboard, and edit this page. I reviewed the outputs and checked each number on the charts against the data.
 
-[Back to portfolio](README) | [Back to top](#final-project-part-ii-what-should-we-show)
+[Back to portfolio](README) | [Part I](final-project-part-one) | [Part III](final-project-part-three) | [Back to top](#final-project-part-ii-what-should-we-show)
