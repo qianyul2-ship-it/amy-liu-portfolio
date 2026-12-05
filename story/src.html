@@ -71,6 +71,16 @@ figure{margin:0 calc(50% - min(50vw, 740px) + 8px)}
 .chart{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(4px,1vw,12px)}
 .chart img{display:block;width:100%;height:auto}
 .chart iframe{display:block;width:100%;height:min(620px,80vh);border:0}
+.tside{display:none}
+figure.tm{display:grid;grid-template-columns:1fr minmax(260px,36%);grid-template-areas:"sw sw" "ch sd" "cap cap";column-gap:0}
+figure.tm .sw{grid-area:sw;justify-self:start}figure.tm .chart{grid-area:ch;border-radius:20px 0 0 20px;border-right:0}
+figure.tm figcaption{grid-area:cap}
+figure.tm .tside{grid-area:sd;display:block;background:#fff;border:1px solid var(--line);border-left:0;border-radius:0 20px 20px 0;padding:28px 28px 24px}
+.tside .big{font-weight:700;font-size:clamp(40px,5vw,64px);line-height:1;letter-spacing:-.02em}.tside .big.b{color:var(--blue)}
+.tside p{margin:8px 0 0;font-size:16px;line-height:1.45}.tside small{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.tside hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.tside .note{margin-top:24px;background:var(--pale);border-radius:14px;padding:16px 18px;font-size:15px;line-height:1.5}.tside .note b{display:block}
+@media(max-width:760px){figure.tm{grid-template-columns:1fr;grid-template-areas:"sw" "ch" "sd" "cap"}figure.tm .chart{border-radius:20px 20px 0 0;border-right:1px solid var(--line);border-bottom:0}figure.tm .tside{border-left:1px solid var(--line);border-top:0;border-radius:0 0 20px 20px}}
 .sw{display:inline-flex;gap:4px;background:var(--line);border-radius:999px;padding:3px;margin:0 0 10px 6px}
 .sw button{border:0;background:none;font:inherit;font-size:13px;padding:5px 14px;border-radius:999px;cursor:pointer;color:var(--soft)}
 .sw button.on{background:#fff;color:var(--ink);font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.08)}
@@ -140,6 +150,12 @@ figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;fo
     </div>
     <figure class="fade" data-tableau="https://public.tableau.com/views/HardtoWant-InsuranceCharts/Pickthecheaperplanand34of100oweover2000">
       <div class="chart"><img src="img/chart2_the_gap.svg" alt="Icon array: 34 of 100 people in their 20s would owe more than $2,000 out of pocket in a year on Plan A. About 1 in 2 adults under 35 say they couldn't come up with $2,000 for an unexpected need within a month."></div>
+            <div class="tside">
+        <div class="big b">34 of 100</div><p>would owe more than $2,000 out of pocket</p>
+        <hr>
+        <div class="big">1 in 2</div><p>adults under 35 say they couldn't come up with $2,000 for an unexpected need within a month <small>(49% aged 18–24, 47% aged 25–34)</small></p>
+        <div class="note"><b>This gap is what optional insurance is for:</b> hospital and critical-illness cover that pays cash when something goes wrong.</div>
+      </div>
       <figcaption><span>Out-of-pocket costs in a year on Plan A, on top of premiums.</span><a href="https://github.com/qianyul2-ship-it/amy-liu-portfolio/tree/main/data">Data</a></figcaption>
     </figure>
 
@@ -230,6 +246,7 @@ footer{font-size:13px;color:var(--soft);padding:0 0 48px}
       }
       stat.style.display = t ? 'none' : '';
       if (frame) frame.style.display = t ? '' : 'none';
+      if (f.querySelector('.tside')) f.classList.toggle('tm', t);
     });
     sw.querySelector('[data-m=t]').click();   /* Tableau first */
     const data = f.querySelector('figcaption a');
