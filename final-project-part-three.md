@@ -1,4 +1,4 @@
-| [Home](README) | [Data Viz Examples](dataviz-examples) | [Critique by Design](critique-by-design) | [Final Project I](final-project-part-one) | [Final Project II](final-project-part-two) | [Final Project III](final-project-part-three) |
+| [Home](./) | [Data Viz Examples](dataviz-examples) | [Critique by Design](critique-by-design) | [Final Project I](final-project-part-one) | [Final Project II](final-project-part-two) | [Final Project III](final-project-part-three) |
 
 # Final Project Part III: Hard to Understand, Harder to Want
 
@@ -95,4 +95,4 @@ I used Claude (Anthropic) throughout Part III: to check data sources and calcula
 
 What worked best was cutting: the story got clearer each time I removed a chart. If I had more time, I would make the cost model fuller (copays, drug costs, network differences), add the key labels from the static charts to the Tableau views, and test the final story with people who build product pages for a living, to see whether the two-step framing changes how they design.
 
-[Back to portfolio](README) | [Part I](final-project-part-one) | [Part II](final-project-part-two) | [Back to top](#final-project-part-iii-hard-to-understand-harder-to-want)
+[Back to portfolio](./) | [Part I](final-project-part-one) | [Part II](final-project-part-two) | [Back to top](#final-project-part-iii-hard-to-understand-harder-to-want)

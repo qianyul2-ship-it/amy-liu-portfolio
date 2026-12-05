@@ -1,4 +1,4 @@
-| [Home](README) | [Data Viz Examples](dataviz-examples) | [Critique by Design](critique-by-design) | [Final Project I](final-project-part-one) | [Final Project II](final-project-part-two) | [Final Project III](final-project-part-three) |
+| [Home](./) | [Data Viz Examples](dataviz-examples) | [Critique by Design](critique-by-design) | [Final Project I](final-project-part-one) | [Final Project II](final-project-part-two) | [Final Project III](final-project-part-three) |
 
 # Critique by Design: Taylor Swift's Album Releases and Tours
 
@@ -106,4 +106,6 @@ Looking back across the five stages, my understanding of the problem became more
 
 I used ChatGPT as a brainstorming and technical support tool for this project. It helped me compare redesign approaches, articulate the critique, develop a preliminary digital concept sketch, and troubleshoot Tableau steps such as calculations, Gantt bars, labels, date axes, and reference bands. I constructed and refined the final visualization in Tableau Public. AI also assisted in drafting and editing the written reflection, which I reviewed against my design decisions and project work.
 
-[Home](README) · [Data Viz Examples](dataviz-examples)
+---
+
+[Back to home](./) | Previous: [Data Viz Examples](dataviz-examples) | Next: [Final Project Part I](final-project-part-one)

@@ -6,7 +6,7 @@
 **Status:** Proposal and initial sketches, November 2026  
 **Final data story:** [Hard to Understand, Harder to Want](https://hard-to-want.vercel.app/) · Next: [Part II](final-project-part-two) · [Part III](final-project-part-three)
 
-| [Home](README) | [Data Viz Examples](dataviz-examples) | [Critique by Design](critique-by-design) | [Final Project I](final-project-part-one) | [Final Project II](final-project-part-two) | [Final Project III](final-project-part-three) |
+| [Home](./) | [Data Viz Examples](dataviz-examples) | [Critique by Design](critique-by-design) | [Final Project I](final-project-part-one) | [Final Project II](final-project-part-two) | [Final Project III](final-project-part-three) |
 
 **On this page:** [Outline](#1-project-outline) | [Initial sketches](#2-initial-sketches) | [Data](#3-data-sources-and-analysis-plan) | [Method and medium](#4-method-and-medium) | [References](#references)
 
@@ -176,4 +176,4 @@ I plan to build a **Tableau Public data story** with linked worksheets and dashb
 
 I used ChatGPT and Claude to help brainstorm and scope the research question, organize the narrative, identify and verify candidate public data sources, draft and edit this proposal, and draw the sketches. The data sources, research claims, analytical assumptions, and final work will be reviewed and validated before publication. Figures 3 and 4 contain my own preliminary calculations from the public data; the code is in `analysis/fig3_fig4.py`, and I reviewed the results and checked each claim on the charts against the data.
 
-[Back to portfolio](README) | [Part II](final-project-part-two) | [Part III](final-project-part-three) | [Back to top](#final-project-part-i-what-should-we-show)
+[Back to portfolio](./) | [Part II](final-project-part-two) | [Part III](final-project-part-three) | [Back to top](#final-project-part-i-what-should-we-show)

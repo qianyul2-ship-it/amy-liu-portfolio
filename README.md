@@ -1,6 +1,10 @@
+| [Home](./) | [Data Viz Examples](dataviz-examples) | [Critique by Design](critique-by-design) | [Final Project I](final-project-part-one) | [Final Project II](final-project-part-two) | [Final Project III](final-project-part-three) |
+
 # Amy Liu | Data Visualization Portfolio
 
-Welcome to my portfolio for **Telling Stories with Data** at Carnegie Mellon University.
+Welcome to my portfolio for **94-870 Telling Stories with Data** at Carnegie Mellon University. It collects the data visualizations, critiques and data story I made in the course.
+
+**Contents:** [About me](#about-me) | [Featured: final project](#featured-final-data-story) | [All work](#portfolio) | [AI acknowledgements](#ai-acknowledgements)
 
 ## About Me
 
@@ -14,27 +18,36 @@ In Telling Stories with Data, I hope to learn how to turn complex information in
 
 After graduation, I plan to pursue product management roles, especially in AI products and growth. I hope to apply data storytelling to better explain user problems, evaluate product performance, and share recommendations with teams.
 
+## Featured: final data story
+
+### [Hard to Understand, Harder to Want](https://hard-to-want.vercel.app/)
+
+[![Line chart comparing the yearly cost of two health plans across medical bills](story/img/chart1_which_plan.svg)](https://hard-to-want.vercel.app/)
+
+An interactive data story about selling complex products, using health insurance for people in their 20s as the example. It argues that selling something hard to understand takes two steps: help people understand it (show them their own number), then help them want it (show how it helps them). Built as a custom website with an interactive cost calculator and four charts embedded from Tableau Public.
+
+[View the story](https://hard-to-want.vercel.app/) | [How I made it (Part III)](final-project-part-three) | [Data and code](https://github.com/qianyul2-ship-it/amy-liu-portfolio)
+
 ## Portfolio
 
-I'll add and update my class assignments here throughout the semester.
+| Project | What it is |
+| --- | --- |
+| [Data Visualization Examples](dataviz-examples) | A Tableau line chart of government debt in five major economies, 1995–2019 (OECD data). |
+| [Critique by Design](critique-by-design) | A critique and Tableau redesign of a Taylor Swift albums-and-tours timeline from MakeoverMonday. |
+| [Final Project Part I](final-project-part-one) | Proposal: topic, audience, initial sketches, data sources and method. |
+| [Final Project Part II](final-project-part-two) | Storyboard, seven draft visualizations, interview protocol and findings. |
+| [Final Project Part III](final-project-part-three) | The final data story and a behind-the-scenes write-up of how it changed. |
 
-### Data Visualization Examples
-[Data Visualization Examples](dataviz-examples)
+## AI acknowledgements
 
-### Critique by Design
-[Critique by Design](critique-by-design.md)
-
-### Final Project
-**Final data story: [Hard to Understand, Harder to Want](https://hard-to-want.vercel.app/)**
-
-- [Part I](final-project-part-one.md)
-- [Part II](final-project-part-two.md)
-- [Part III](final-project-part-three.md)
-
-## AI Acknowledgements
+I used AI tools (ChatGPT and Claude) in this course as described on each project page: for brainstorming, Tableau and coding help, and editing. Each page notes how AI was used for that assignment.
 
 ## A Little Something Fun
 
 ![Funny dog photo](funny-dog-unsplash.jpg)
 
 > Photo by [charlesdeluvio](https://unsplash.com/pt-br/@charlesdeluvio) on [Unsplash](https://unsplash.com/photos/K4mSJ7kc0As).
+
+---
+
+| [Home](./) | [Data Viz Examples](dataviz-examples) | [Critique by Design](critique-by-design) | [Final Project I](final-project-part-one) | [Final Project II](final-project-part-two) | [Final Project III](final-project-part-three) |

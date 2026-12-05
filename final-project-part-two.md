@@ -1,4 +1,4 @@
-| [Home](README) | [Data Viz Examples](dataviz-examples) | [Critique by Design](critique-by-design) | [Final Project I](final-project-part-one) | [Final Project II](final-project-part-two) | [Final Project III](final-project-part-three) |
+| [Home](./) | [Data Viz Examples](dataviz-examples) | [Critique by Design](critique-by-design) | [Final Project I](final-project-part-one) | [Final Project II](final-project-part-two) | [Final Project III](final-project-part-three) |
 
 # Final Project Part II: What Should We Show?
 
@@ -277,4 +277,4 @@ The full write-up of what changed and why is in [Final Project Part III](final-p
 
 **AI acknowledgement:** I used ChatGPT and Claude to help scope the project, verify data sources, write analysis code, draft the charts and storyboard, and edit this page. I reviewed the outputs and checked each number on the charts against the data.
 
-[Back to portfolio](README) | [Part I](final-project-part-one) | [Part III](final-project-part-three) | [Back to top](#final-project-part-ii-what-should-we-show)
+[Back to portfolio](./) | [Part I](final-project-part-one) | [Part III](final-project-part-three) | [Back to top](#final-project-part-ii-what-should-we-show)
